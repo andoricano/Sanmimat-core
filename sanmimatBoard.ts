@@ -88,10 +88,8 @@ export class SanmimatBoard {
         }
     }
 
-    /**
-     * 보드를 생성하거나 초기화할 때 무작위로 crossFlip을 호출하여 보드를 섞습니다.
-     * * @param board - 섞을 대상 보드 행렬
-     */
+
+
     private shuffle(): void {
         const shuffleCount = this.width * this.height * this.colorCount;
 
@@ -101,8 +99,27 @@ export class SanmimatBoard {
 
             this.crossFlip(randomRow, randomCol);
         }
+
+        if (!this.checkVerification()) {
+            this.shuffle();
+        }
     }
 
+    private checkVerification(): boolean {
+        const referenceColor = this.matrix[0][0].color;
+
+        for (let r = 0; r < this.height; r++) {
+            for (let c = 0; c < this.width; c++) {
+                if (this.matrix[r][c].color !== referenceColor) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+    
+    
     /**
      * 현재 보드의 상태(행렬)를 복사하여 반환합니다.
      */

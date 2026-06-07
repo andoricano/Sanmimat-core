@@ -5,7 +5,7 @@ It is designed as a pure TypeScript library without UI dependencies, allowing it
 
 ## What is Sanmimat?
 
-Sanmimat-core is built on the mechanics of **Modular Arithmetic Matrix Puzzles** (traditionally known as *Lights Out* style puzzles). 
+Sanmimat-core is built on the mechanics of **Modular Arithmetic Matrix Puzzles**.
 
 ### Game Rules & Mechanics
 
@@ -18,7 +18,9 @@ Sanmimat-core is built on the mechanics of **Modular Arithmetic Matrix Puzzles**
   For example, in a 3-color game (`colorCount = 3`), triggering a block advances its state: `0 → 1 → 2 → 0`.
 
 ### Puzzle Objective
-The external game manager can leverage this core to design various puzzle modes, such as making all blocks uniform to a specific `targetNumber` or clearing the board within a limited number of moves. Because the board state is mathematically deterministic, every scrambled board generated through reverse-triggering is guaranteed to be solvable.
+The external game manager can leverage this core to design various puzzle modes, such as making all blocks uniform to a specific `targetNumber` or clearing the board within a limited number of moves. 
+
+Because the board state is mathematically deterministic, every scrambled board generated through reverse-triggering is guaranteed to be solvable. The system also includes a built-in verification check during the shuffling process to ensure that the board never initializes in an already fully-solved state (where all blocks accidentally share the same color).
 
 ## License
 
@@ -28,8 +30,21 @@ This project is licensed under the Apache License 2.0. See the [LICENSE](LICENSE
 
 The core logic consists of exactly two files:
 
-* `sanmimatBoard.ts`: The main class managing board states, movements, and validations.
+* `sanmimatBoard.ts`: The main class managing board states, movements, validations, and the recursive anti-solve shuffle verification.
+* `sanmimatCli.ts`: A pure, zero-dependency Node.js terminal controller for local gameplay testing.
 
 ## How to Use
 
-*(Note: Implementation is in progress. Usage examples will be updated soon.)*
+You can run and play the game directly in your terminal using Node.js. Since the core logic is written in pure TypeScript and utilizes Node.js's built-in modules, no external dependencies (like `npm install`) are required if you are using modern Node.js.
+
+### Prerequisites
+
+* **Node.js v23.6.0 or higher** (Node.js v24+ is highly recommended, as it natively supports executing TypeScript files without external compilers).
+
+### Running the CLI Game
+
+1. Clone this repository and navigate to the project directory.
+2. Run the CLI game script using the `node` command:
+
+```bash
+node sanmimatCli.ts
