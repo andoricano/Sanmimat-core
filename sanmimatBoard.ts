@@ -1,3 +1,19 @@
+/**
+ * Copyright 2026 andoricano
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 export interface ISanmimatBlock {
     row: number;
     col: number;
@@ -17,6 +33,8 @@ export class SanmimatBoard {
         this.colorCount = colorCount;
         this.targetNumber = targetNumber % colorCount;
         this.matrix = this.initializeBoard();
+        this.shuffle();
+
     }
 
     /**
@@ -31,7 +49,6 @@ export class SanmimatBoard {
             }
             board.push(rowPieces);
         }
-        this.shuffle(board);
         return board;
     }
 
@@ -44,7 +61,7 @@ export class SanmimatBoard {
                 this.matrix[r][c].color = this.targetNumber;
             }
         }
-        this.shuffle(this.matrix);
+        this.shuffle();
     }
 
     /**
@@ -75,7 +92,7 @@ export class SanmimatBoard {
      * 보드를 생성하거나 초기화할 때 무작위로 crossFlip을 호출하여 보드를 섞습니다.
      * * @param board - 섞을 대상 보드 행렬
      */
-    private shuffle(board: ISanmimatBlock[][]): void {
+    private shuffle(): void {
         const shuffleCount = this.width * this.height * this.colorCount;
 
         for (let i = 0; i < shuffleCount; i++) {
